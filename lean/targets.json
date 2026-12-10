@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-221315-9388-KimberlingA049473ZetaTailInequality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the nearest integer to $n/\\sqrt{2}$, the term at index $n$ of OEIS A049473. For every integer $m\\ge 0$, define\n$$\ns(m)=\\zeta(3)-\\sum_{k=1}^{m}\\frac{1}{k^3}.\n$$\n\nDoes the following hold for every integer $n\\ge 1$?\n$$\ns(a(n))<\\frac{1}{n^2}<s(a(n)-1)\n$$",
+          "title": "Kimberling’s zeta tail conjecture for OEIS A049473",
+          "value": "The conjecture asks whether rounding gives the exact cutoff at which the tail of the reciprocal cube series drops below a given reciprocal square."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为离 $n/\\sqrt{2}$ 最近的整数，即 OEIS A049473 在下标 $n$ 处的项。对每个整数 $m\\ge 0$，定义\n$$\ns(m)=\\zeta(3)-\\sum_{k=1}^{m}\\frac{1}{k^3}.\n$$\n\n对每个整数 $n\\ge 1$，下式是否成立？\n$$\ns(a(n))<\\frac{1}{n^2}<s(a(n)-1)\n$$",
+          "title": "Kimberling 关于 OEIS A049473 的泽塔函数尾和猜想",
+          "value": "这条猜想问，能否通过舍入精确确定倒数立方级数的尾和首次低于给定倒数平方值的位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Clark Kimberling"
+        ],
+        "locator": "OEIS A049473, second comment in COMMENTS, first clause of Clark Kimberling’s conjecture dated 5 October 2014. The entry name and OFFSET give the sequence and its starting index.",
+        "path": "README.md",
+        "prior_credit": "Clark Kimberling proposed the tail inequality in his comment of 5 October 2014. OEIS credits N. J. A. Sloane as the author of the sequence entry.",
+        "revision": "2da8985b4755f5b985b65b635b6edf78be1d774e",
+        "sha256": "13e2bf7980c2d50340747b1e1ef92bd24532308785822f0152074ae826410c16"
+      },
+      "state": "preparing",
+      "target_digest": "241aef55248ee378b3c2133638d4c5e46f75aa1ad3049764687a762689b6d602"
+    }
+  }
 }
