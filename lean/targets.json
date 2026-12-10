@@ -24,6 +24,30 @@
           "value": "这条猜想问，能否通过舍入精确确定倒数立方级数的尾和首次低于给定倒数平方值的位置。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the rounded sequence term is zero, and the empty sum at cutoff zero leaves the zeta value at three. The inequality starts at one, whose rounded cutoff is one, so the earlier cutoff is zero.",
+        "correspondence": {
+          "conclusion": "The tail at the rounded cutoff lies strictly below the reciprocal square, which lies strictly below the tail at the cutoff one integer earlier.",
+          "correspondence": "Lean uses real rounding, takes the real part of the complex zeta value at three, and sums over a natural-number range after adding one to each index. The universal binder and conjunction encode the two strict comparisons for each positive index.",
+          "definitions": "The sequence term is the nearest integer to the index divided by the square root of two. The tail subtracts the reciprocal cubes through its cutoff from the Riemann zeta value at three.",
+          "hypotheses": "The inequality uses a positive integer index and the tail definition uses a nonnegative integer cutoff. The OEIS offset is zero and the sum through cutoff zero is empty.",
+          "reviewer": "site-review-fIi76y-G3GRhMqNtjHVGymKsbyrNWwRhVGaYJyONzb0",
+          "scope": "The target formalizes the tail inequality in Kimberling’s 2014 comment. The next clause of that comment independently asks for the shifted Beatty positions of the two possible adjacent differences.",
+          "source_statement": "The first clause of the second comment in OEIS A049473 asserts a strict two-sided bound on the reciprocal square at every positive integer index. The entry name and offset specify the rounded sequence."
+        },
+        "dependencies": "The target uses Mathlib real rounding and square root, the Riemann zeta function, and finite sums over a natural range. The difference theorem is recorded for the separate Beatty clause.",
+        "domains": "Sequence indices and tail cutoffs are natural numbers. The division, finite sum, tail values, and comparisons are real. The complex zeta function is evaluated at the real argument three before taking its real part.",
+        "evidence": {
+          "audit_sha256": "00886a37bc01af2b80532d4acd9120c37911185a4b8a42531b66968f45a36ccd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5fd12980c5c0159c8f33c02a6902900b52eb90a79e13a445c29369ef9ab291e8"
+        },
+        "nonvacuity": "The natural-number input one satisfies the positive-index guard, and both tails at that index are defined. Every larger natural number also satisfies the guard.",
+        "preparer": "site-publication-2da8985b4755f5b985b65b635b6edf78be1d774e",
+        "reviewer": "site-review-fIi76y-G3GRhMqNtjHVGymKsbyrNWwRhVGaYJyONzb0",
+        "source_sha256": "13e2bf7980c2d50340747b1e1ef92bd24532308785822f0152074ae826410c16",
+        "target_digest": "241aef55248ee378b3c2133638d4c5e46f75aa1ad3049764687a762689b6d602"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "2da8985b4755f5b985b65b635b6edf78be1d774e",
         "sha256": "13e2bf7980c2d50340747b1e1ef92bd24532308785822f0152074ae826410c16"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "241aef55248ee378b3c2133638d4c5e46f75aa1ad3049764687a762689b6d602"
     }
   }
