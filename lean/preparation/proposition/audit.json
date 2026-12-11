@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero the quotient and rounded value are zero. A positive natural index produces an irrational quotient and hence it cannot be exactly halfway between consecutive integers.",
+      "clause": "rounded-sequence",
+      "conclusion": "The Lean local function returns the same nearest integer as A049473 at the input index. The same function supplies the two cutoffs used in the inequality.",
+      "definitions": "Lean takes the integer round of the real quotient by the positive square root of two. Its value is nonnegative for every natural input, so taking the natural value preserves it.",
+      "dependencies": "The function uses the real square root, integer-valued rounding, and the conversion of a nonnegative integer to a natural number.",
+      "hypotheses": "The sequence definition applies to every nonnegative index. The positive square root in the denominator is nonzero throughout that domain.",
+      "nonvacuity": "The sequence is defined at zero and one, yielding zero and one respectively, as also shown in the entry’s data.",
+      "quantifiers": "The local function is defined for each natural sequence index, consistent with the zero offset in the OEIS entry. The positivity guard applies to the later inequality.",
+      "scope_and_credit": "The sequence definition and offset come from A049473, whose entry author is N. J. A. Sloane. Kimberling uses that sequence in his 2014 conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range at cutoff zero is empty, so that tail is the zeta value at three. The range at cutoff one contributes only the reciprocal cube of one.",
+      "clause": "zeta-tail-definition",
+      "conclusion": "Subtracting the finite sum from the zeta value at three gives the tail after the cutoff. The subtraction order, exponent three, and summation endpoints agree with the comment.",
+      "definitions": "Taking the real part of the zeta value at three gives the usual real zeta constant. Adding one to indices in the range of length m gives precisely the summation indices one through m.",
+      "dependencies": "The definition uses Mathlib’s Riemann zeta function and finite sums. At the argument three the absolutely convergent reciprocal-cube series is real.",
+      "hypotheses": "The cutoff is nonnegative by its natural-number type. Each real denominator in the finite sum is the cube of a positive integer.",
+      "nonvacuity": "The definition produces real tails at each cutoff, including zero and one. Both of those cutoffs occur when evaluating the comparisons at sequence index one.",
+      "quantifiers": "The natural cutoff argument ranges over every nonnegative integer, as in the frozen definition. The original comment uses the letter n for this independent sum limit.",
+      "scope_and_credit": "The tail formula comes from the opening sentence of Kimberling’s 2014 comment. The frozen manuscript names the cutoff m to distinguish it from the sequence index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The rounded cutoff is at least one throughout the quantified domain, so natural-number subtraction gives the ordinary predecessor. At index one its predecessor is zero.",
+      "clause": "positive-index-strict-squeeze",
+      "conclusion": "Lean requires that the tail at the rounded cutoff be strictly smaller than the threshold and that the threshold be strictly smaller than the tail at the predecessor cutoff.",
+      "definitions": "Lean uses the real reciprocal square as the threshold and evaluates the same tail function at the rounded sequence term and its predecessor.",
+      "dependencies": "Both inequalities use the local sequence and tail definitions, real arithmetic and order, and natural subtraction at a strictly positive cutoff.",
+      "hypotheses": "The guard that the index is at least one is sufficient. The rounding input is then at least the reciprocal of the square root of two, which is greater than one half.",
+      "nonvacuity": "Index one satisfies the guard. Its threshold is defined and the two required comparisons refer to tails at the valid cutoffs one and zero.",
+      "quantifiers": "The Lean statement quantifies over every natural index and requires the conjunction whenever the index is at least one. This is the full set of positive integer indices.",
+      "scope_and_credit": "This is Kimberling’s first conjecture clause in the second comment on OEIS A049473. The subsequent difference clause has its own registered problem and fixed theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is a valid sequence index and a valid tail cutoff. When the inequality index is one, the two cutoffs are one and zero.",
+      "clause": "index-zero-and-empty-sum",
+      "conclusion": "At zero cutoff the tail equals the zeta value at three. That tail is exactly the right-hand tail at the smallest index covered by the conjecture.",
+      "definitions": "A natural index implements the zero offset. A finite range of length zero has sum zero, and the same tail definition uses the Riemann zeta function at three.",
+      "dependencies": "The conventions are implemented by the natural-number domain and the empty finite sum. The zeta symbol corresponds to Mathlib’s Riemann zeta function.",
+      "hypotheses": "The empty sum at cutoff zero is the usual finite-sum convention. The index at least one condition keeps the reciprocal-square threshold in its intended domain.",
+      "nonvacuity": "The empty-sum case is used by one of the required comparisons at the first positive index, giving a concrete instance of the boundary convention.",
+      "quantifiers": "The sequence and tail definitions both accept zero. The strict squeeze itself is required at every positive sequence index.",
+      "scope_and_credit": "The zero offset is supplied by the OEIS entry. The empty sum is the cutoff-zero instance of the tail definition in Kimberling’s comment.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5fd12980c5c0159c8f33c02a6902900b52eb90a79e13a445c29369ef9ab291e8",
+  "repository": "lean4human/L4H-20261210-221315-9388-KimberlingA049473ZetaTailInequality",
+  "reviewer_operation": "site-review-fIi76y-G3GRhMqNtjHVGymKsbyrNWwRhVGaYJyONzb0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README and Lean target cover the complete first conjecture clause in Clark Kimberling’s 5 October 2014 comment on OEIS A049473. The entry name and offset give the sequence, and the opening sentence of the comment defines the tail. The target keeps the positive-index quantifier, both strict comparisons, and both adjacent cutoff arguments, including the empty-sum boundary. The second clause of the same comment concerns adjacent differences and has a distinct archived target and theorem.",
+  "source_digest": "13e2bf7980c2d50340747b1e1ef92bd24532308785822f0152074ae826410c16",
+  "target_id": "proposition"
+}
